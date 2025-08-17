@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Network Topology Simulator</h1>
+    </header>
+    <main>
+        <section class="controls">
+            <h2>1. Upload Configuration Files</h2>
+            <p>Upload a ZIP file containing the `config.dump` files.</p>
+            <input type="file" id="zipFileInput" accept=".zip">
+            <button id="buildButton">Build Topology</button>
+            
+            <h2>2. Network Actions</h2>
+            <div class="buttons">
+                <button id="validateButton" disabled>Validate</button>
+                <button id="simulateStartButton" disabled>Start Simulation</button>
+                <button id="simulatePauseButton" disabled>Pause</button>
+                <button id="simulateResumeButton" disabled>Resume</button>
+                <button id="recommendButton" disabled>Get Recommendations</button>
+            </div>
+            <div class="input-group">
+                <label for="failureTarget">Inject Link Failure on:</label>
+                <input type="text" id="failureTarget" placeholder="e.g., R1,R2">
+                <button id="injectFailureButton" disabled>Inject Failure</button>
+            </div>
+        </section>
+        
+        <section class="output-panel">
+            <h2>Output</h2>
+            <div class="output-tabs">
+                <button class="tab-button active" onclick="showTab('topology')">Topology</button>
+                <button class="tab-button" onclick="showTab('report')">Reports</button>
+                <button class="tab-button" onclick="showTab('logs')">Logs</button>
+            </div>
+            <div id="topology-tab" class="tab-content active">
+                <iframe id="topologyFrame" src="" frameborder="0"></iframe>
+            </div>
+            <div id="report-tab" class="tab-content">
+                <pre id="reportOutput"></pre>
+            </div>
+            <div id="logs-tab" class="tab-content">
+                <pre id="logOutput"></pre>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Network Simulator</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

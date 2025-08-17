@@ -1,0 +1,20 @@
+hostname S1
+!
+vlan 10
+name Sales
+!
+vlan 20
+name IT
+!
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+!
+interface FastEthernet0/2
+switchport mode access
+switchport access vlan 20
+!
+interface Vlan10
+ip address 192.168.1.254 255.255.255.0
+!
+end
